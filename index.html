@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Army General Classification Test (AGCT) — Online IQ Test</title>
+  <meta name="description" content="A fully functional online reproduction of the Army General Classification Test (AGCT) with a 40-minute timer and accurate IQ scoring." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- Sticky top bar: only meaningful during the test -->
+  <div class="topbar" id="topbar" style="display:none">
+    <div class="topbar-inner">
+      <div class="brand">AGCT<small>Army General Classification Test</small></div>
+      <div class="timer" id="timer" title="Time remaining">40:00</div>
+      <div class="progress-wrap">
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-meta">
+          <span id="progressText">0 of 140 answered</span>
+          <button class="btn secondary" id="topSubmit" style="padding:4px 12px;font-size:13px">Submit test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ INTRO ============ -->
+  <section id="intro">
+    <div class="container hero">
+      <div class="card">
+        <p class="score-label">Official format · 40-minute timed test</p>
+        <h1>Army General Classification Test (AGCT)</h1>
+        <p class="sub">The historical U.S. Army IQ test — measuring verbal, quantitative, and spatial reasoning.</p>
+
+        <p>The Army General Classification Test is a professionally developed intelligence test and the
+          predecessor to the AFQT. Developed by the U.S. Army for job assignment among soldiers and
+          normed on a sample of more than 12 million inductees, it evaluates <b>verbal</b>,
+          <b>quantitative</b>, and <b>spatial</b> abilities. Its questions are designed to minimize the
+          effect of prior education and culture.</p>
+
+        <div class="facts">
+          <div class="fact"><b>140</b> scored questions</div>
+          <div class="fact"><b>40</b> minute time limit</div>
+          <div class="fact"><b>3</b> ability areas</div>
+          <div class="fact">Scored on the <b>SD-15</b> IQ scale</div>
+        </div>
+
+        <ul class="rules">
+          <li>This is a test of how quickly and accurately you can think. Some questions are easy, others are hard.</li>
+          <li>Each question has four answers. Only one is correct — read carefully and choose the best answer.</li>
+          <li>For vocabulary problems, pick the word that <b>most closely</b> matches the meaning of the capitalized word.</li>
+          <li>Other problems are calculations — choose the correct answer.</li>
+          <li>Some problems ask you to <b>count all the boxes</b> in a figure. All boxes within a question are the same size, and some boxes may be hidden behind others.</li>
+          <li>Your raw score corrects for guessing (wrong answers cost ⅓ point each), so do not answer randomly. Unanswered questions are neither right nor wrong.</li>
+        </ul>
+
+        <details class="samples">
+          <summary>See example (practice) questions</summary>
+          <div id="sampleHost" style="margin-top:14px"></div>
+        </details>
+
+        <div style="margin-top:24px;text-align:center">
+          <button class="btn" id="beginBtn">Begin the 40-minute test ›</button>
+        </div>
+        <p class="disclaimer">This is a faithful, free reproduction of the public-domain AGCT for educational and
+          self-assessment purposes. It is not an official military or clinical assessment, and the resulting
+          score is an estimate.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEST ============ -->
+  <section id="test" style="display:none">
+    <div class="container">
+      <form id="testForm">
+        <div id="questionHost"></div>
+        <div class="submit-row">
+          <button type="submit" class="btn" id="finalSubmit">Submit test &amp; see my score ›</button>
+          <p class="unanswered-note" id="unansweredNote"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/test.js"></script>
+</body>
+</html>
